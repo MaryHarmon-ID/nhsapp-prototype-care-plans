@@ -28,12 +28,28 @@
       <p>This explains how decisions about your plan were made and who was involved.</p>
 
       {% from "summary-list/macro.njk" import summaryList %}
-      {% from "pages/profile/care-plans/round-5-templated/_macros.njk" import paragraphs, detailCard, noInformation %}
+      {% from "pages/profile/care-plans/round-5-templated/_macros.njk" import paragraphs, bulletList, detailCard, noInformation %}
+
+      {% set capacityInfo %}
+        <ul class="nhsuk-list nhsuk-list--bullet">
+          {% for item in howYourPlanWasMade.capacityListItems %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      {% endset %}
 
       {% set howYourPlanWasMade = carePlan.howYourPlanWasMade %}
 
         {{ summaryList({
           rows: [
+            {
+              key: {
+                text: "Your capacity"
+              },
+              value: {
+                html: paragraphs(howYourPlanWasMade.capacityParagraphs) + bulletList(howYourPlanWasMade.capacityListItems)
+              }
+            },
             {
               key: {
                 text: "Your involvement in making this plan"

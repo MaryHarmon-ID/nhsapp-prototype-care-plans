@@ -27,8 +27,14 @@
   {%- endif -%}
 {%- endmacro %}
 
-{# Renders a list of strings as a bulleted list, or the empty state if there are none. #}
+{# Renders a list of strings as a bulleted list, or the empty state if there are none - empty state commented out as not required so far. #}
 {% macro bulletList(items) -%}
+    <ul class="nhsuk-list nhsuk-list--bullet">
+      {%- for item in items %}
+      <li>{{ item }}</li>
+      {%- endfor %}
+    </ul>
+  <!--
   {%- if items and items.length -%}
     <ul class="nhsuk-list nhsuk-list--bullet">
       {%- for item in items %}
@@ -38,6 +44,7 @@
   {%- else -%}
     {{ noInformation() }}
   {%- endif -%}
+  -->
 {%- endmacro %}
 
 {# Renders a card with a heading and summary list rows. Rows with no value are skipped. #}

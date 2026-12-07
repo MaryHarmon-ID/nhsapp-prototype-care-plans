@@ -24,6 +24,27 @@
       {% from "pages/profile/care-plans/round-5-templated/_macros.njk" import paragraphs %}
 
       {% set healthAndCurrentCondition = carePlan.healthAndCurrentCondition %}
+      {% set healthSummaryHtml %}
+        <p>Primary diagnosis relevant to this plan:</p>
+        <ul class="nhsuk-list nhsuk-list--bullet">
+          {% for item in healthAndCurrentCondition.primaryDiagnosisListItems %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+        {{ paragraphs(healthAndCurrentCondition.healthSummaryParagraphs) }}
+        <ul class="nhsuk-list nhsuk-list--bullet">
+          {% for item in healthAndCurrentCondition.impairmentListItems %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      {% endset %}
+      {% set otherPlansHtml %}
+        <ul class="nhsuk-list nhsuk-list--bullet">
+          {% for item in healthAndCurrentCondition.otherCarePlanningDocumentsListItems %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      {% endset %}
 
         {{ summaryList({
           rows: [
@@ -32,7 +53,7 @@
                 text: "Health summary"
               },
               value: {
-                html: paragraphs(healthAndCurrentCondition.healthSummaryParagraphs)
+                html: healthSummaryHtml
               }
             },
             {
@@ -51,7 +72,7 @@
                 text: "Other care planning or legal documents"
               },
               value: {
-                html: paragraphs(healthAndCurrentCondition.otherCarePlanningDocumentsParagraphs)
+                html: otherPlansHtml
               }
             }
           ]

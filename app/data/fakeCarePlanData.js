@@ -128,6 +128,10 @@ const sampleJoe = {
   },
   // Copied word for word from the NHS App prototype's how your plan was made page.
   howYourPlanWasMade: {
+    capacityParagraphs: [
+      "An assessment by your healthcare professional found that you have capacity to make the decisions involved in this plan.",
+    ],
+    capacityListItems: [],
     involvementParagraphs: [
       "You have the mental capacity to participate in making these recommendations. You have been fully involved in this plan.",
     ],
@@ -178,12 +182,24 @@ const sampleMuriel = {
   carePlanCreatedAtOrganisationName: "Bristol Community Hospital",
   // Copied from the uploaded ResPECT Plus document.
   healthAndCurrentCondition: {
+    primaryDiagnosisListItems: [
+    "Acute kidney injury stage 1."
+  ],
     healthSummaryParagraphs: [
-  "Acute kidney injury stage 1. Patient fully aware. Patient has been updated with regards to the primary diagnosis and the complications that are going to be involved with treatments going forward.",
-  "Osteoarthritis and atrial fibrillation need to be heavily monitored throughout the patients treatment. Lives alone - help available. Lives in Extra Care housing Visual impairment. Cognitivie im (cont.)",
+  "Patient fully aware. Patient has been updated with regards to the primary diagnosis and the complications that are going to be involved with treatments going forward.",
+  "Osteoarthritis and atrial fibrillation need to be heavily monitored throughout the patients treatment.",
+  "Lives alone - help available. Lives in Extra Care housing.",
+  ],
+    impairmentListItems: [
+  "a visual impairment",
+  "a cognitive impairment",
+  "a learning disability",
   ],
     legalDecisionMakerParagraphs: ["Yes, Robert Jones, son"],
-    otherCarePlanningDocumentsParagraphs: ["Has ADRT (advance decision to refuste treatment) (Mental Capacity Act 2005). Bedside drawer in binder. Has advance care plan."],
+    otherCarePlanningDocumentsListItems: [
+      "Has ADRT (advance decision to refuste treatment) (Mental Capacity Act 2005). Bedside drawer in binder.",
+      "Has advance care plan.",
+      ],
   },
   // Copied from the uploaded ResPECT Plus document.
   whatMattersToYou: {
@@ -206,8 +222,12 @@ const sampleMuriel = {
   },
   // Copied from the uploaded ResPECT Plus document.
   howYourPlanWasMade: {
+    capacityParagraphs: [
+      "Person has capacity",
+    ],
+    capacityListItems: [],
     involvementParagraphs: [
-      "The person has capacity to participate in making recommendations on this plan.",
+      "You have the capacity to participate in making these recommendations. You have been fully involved in this plan.",
     ],
     signingHealthcareProfessionals: [
       {
@@ -275,6 +295,8 @@ const sampleJoePartial = {
   },
   howYourPlanWasMade: {
     ...sampleJoe.howYourPlanWasMade,
+    capacityParagraphs: [],
+    capacityListItems: [],
     involvementParagraphs: [],
     othersInvolvedInPlanning: [],
   },
@@ -284,12 +306,112 @@ const sampleJoePartial = {
   },
 };
 
+/** @type {CarePlanResponse} */
+const sampleMillie = {
+  // Copied from the uploaded ResPECT Plus document.
+  carePlanDocumentName: "Recommended Summary Plan for Emergency Care and Treatment (ReSPECT) Plus",
+  // Copied from the uploaded ResPECT Plus document.
+  carePlanDocumentPdfUrl: "/assets/documents/ReSPECT-Plus-Muriel.pdf",
+  // Copied from the uploaded ResPECT Plus document and made Bristol community hospital up.
+  carePlanLastUpdatedDateTime: "09 September 2026",
+  carePlanCreatedAtOrganisationName: "Bristol Community Hospital",
+  // Copied from the uploaded ResPECT Plus document.
+  healthAndCurrentCondition: {
+    primaryDiagnosisListItems: [
+    "Acute kidney injury stage 1."
+  ],
+    healthSummaryParagraphs: [
+  "Patient unable to understand or retain the information",
+  "Osteoarthritis and atrial fibrillation need to be heavily monitored throughout the patients treatment.",
+  "Lives alone - help available. Lives in Extra Care housing.",
+  ],
+    impairmentListItems: [
+  "a visual impairment",
+  "a cognitive impairment",
+  "a learning disability",
+  ],
+    legalDecisionMakerParagraphs: ["Yes, Robert Jones, son"],
+    otherCarePlanningDocumentsListItems: [
+      "Has ADRT (advance decision to refuste treatment) (Mental Capacity Act 2005). Bedside drawer in binder.",
+      "Has advance care plan.",
+      ],
+  },
+  // Copied from the uploaded ResPECT Plus document.
+  whatMattersToYou: {
+    preferredName: "Millie",
+    careAndTreatmentPrioritiesParagraphs: ["For care at home and any discomfort or distress treated effectively; not for hospital admission, but for active treatment in the community (eg oral antibiotics for infections)"],
+    valuedMostParagraphs: [
+      "I would like to remain in a state of comfort I want to remain active as much as I can",
+    ],
+    thingsToAvoidParagraphs: [
+      "I don't want to be a burden or feel unnecessary pain",
+    ],
+  },
+  // Copied from the uploaded ResPECT Plus document.
+  careAndTreatmentRecommendations: {
+    carePriorityParagraphs: ["Balance extending life with comfort and valued outcomes."],
+    specificInterventionGuidanceItems: [
+      "CPR attempts recommended.",
+    ],
+    cardiopulmonaryResuscitationRecommendation: "CPR is NOT recommended",
+  },
+  // Copied from the uploaded ResPECT Plus document.
+  howYourPlanWasMade: {
+    capacityParagraphs: [
+      "Person does not have capacity:",
+    ],
+    capacityListItems: [
+    "they could not understand the information decribed in the plan",
+    "they could not retain the information from the plan in their mind for long enough to make a decision.",
+    "they could not use or weigh information from the plan as part of the decision making process.",
+    "they could not communicate their decision (by talking, using sign language or any other means).",
+    ],
+    involvementParagraphs: [
+      "This person does not have the mental capacity, even with support, to participate in making these recommendations. Their past and present views, where ascertainable, have been taken into account. The plan has been made, where applicable, in consultation with their legal proxy, or where no proxy, with relevant family members/friends.",
+    ],
+    signingHealthcareProfessionals: [
+      {
+        name: "Dr Martin Hobbs",
+        roleAndSpeciality: "GP",
+        leadHealthcareProfessional: "Yes",
+        professionalRegistrationNumber: "GMC 5843214",
+      },
+    ],
+    othersInvolvedInPlanning: [
+      {
+        name: "Edward Jones",
+        roleAndRelationship: "Spouse",
+      },
+      {
+        name: "Robert Jones",
+        roleAndRelationship: "Son",
+      },
+    ],
+  },
+  // Copied from the NHS App prototype's emergency contacts page, except the
+  // phone numbers, which come from Ofcom's ranges reserved for drama use.
+  emergencyContacts: {
+    primaryEmergencyContact: {
+      name: "Edward Jones",
+      roleAndRelationship: "Spouse",
+      phoneNumber: "07986547411",
+      involvedInMakingThisPlan: "Yes",
+    },
+    otherEmergencyContacts: [
+      { name: "Robert Jones", roleAndRelationship: "Son", phoneNumber: "01918798745", involvedInMakingThisPlan: "Yes" },
+      { name: "John Robinson", roleAndRelationship: "Friend", phoneNumber: "01913216547", involvedInMakingThisPlan: "No" },
+      { name: "Alison Robinson", roleAndRelationship: "Sister", phoneNumber: "071236987545", involvedInMakingThisPlan: "No" },
+    ],
+  },
+};
+
 // Add a new sample by giving it a name here, then select it with activeFakeCarePlanDataset.
 /** @type {Record<string, CarePlanResponse>} */
 const fakeCarePlanDatasets = {
   "sample-joe": sampleJoe,
   "sample-joe-partial": sampleJoePartial,
   "sample-murial": sampleMuriel,
+  "sample-millie": sampleMillie,
 };
 
 /** @type {CarePlanResponse} */
