@@ -204,7 +204,9 @@ const sampleMuriel = {
   // Copied from the uploaded ResPECT Plus document.
   whatMattersToYou: {
     preferredName: "Muriel",
-    careAndTreatmentPrioritiesParagraphs: ["For care at home and any discomfort or distress treated effectively; not for hospital admission, but for active treatment in the community (eg oral antibiotics for infections)"],
+    careAndTreatmentPrioritiesParagraphs: [
+      "Living as long as possible to some extent"
+    ],
     valuedMostParagraphs: [
       "I would like to remain in a state of comfort I want to remain active as much as I can",
     ],
@@ -214,9 +216,11 @@ const sampleMuriel = {
   },
   // Copied from the uploaded ResPECT Plus document.
   careAndTreatmentRecommendations: {
-    carePriorityParagraphs: ["Balance extending life with comfort and valued outcomes."],
+    carePriorityParagraphs: [
+      "Balance extending life with comfort and valued outcomes",
+      ],
     specificInterventionGuidanceItems: [
-      "CPR attempts recommended.",
+      "For care at home and any discomfort or distress treated effectively; not for hospital admission, but for active treatment in the community (eg oral antibiotics for infections)"
     ],
     cardiopulmonaryResuscitationRecommendation: "CPR is NOT recommended",
   },
@@ -339,7 +343,9 @@ const sampleMillie = {
   // Copied from the uploaded ResPECT Plus document.
   whatMattersToYou: {
     preferredName: "Millie",
-    careAndTreatmentPrioritiesParagraphs: ["For care at home and any discomfort or distress treated effectively; not for hospital admission, but for active treatment in the community (eg oral antibiotics for infections)"],
+    careAndTreatmentPrioritiesParagraphs: [
+      "Living as long as possible to some extent",
+    ],
     valuedMostParagraphs: [
       "I would like to remain in a state of comfort I want to remain active as much as I can",
     ],
@@ -349,9 +355,9 @@ const sampleMillie = {
   },
   // Copied from the uploaded ResPECT Plus document.
   careAndTreatmentRecommendations: {
-    carePriorityParagraphs: ["Balance extending life with comfort and valued outcomes."],
+    carePriorityParagraphs: ["Balance extending life with comfort and valued outcomes",],
     specificInterventionGuidanceItems: [
-      "CPR attempts recommended.",
+      "For care at home and any discomfort or distress treated effectively; not for hospital admission, but for active treatment in the community (eg oral antibiotics for infections)",
     ],
     cardiopulmonaryResuscitationRecommendation: "CPR is NOT recommended",
   },
