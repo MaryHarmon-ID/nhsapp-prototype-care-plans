@@ -227,7 +227,7 @@ const sampleMuriel = {
     ],
     capacityListItems: [],
     involvementParagraphs: [
-      "You have the capacity to participate in making these recommendations. You have been fully involved in this plan.",
+      "This person has the mental capacity to participate in making these recommendations. They have been fully involved in this plan.",
     ],
     signingHealthcareProfessionals: [
       {
