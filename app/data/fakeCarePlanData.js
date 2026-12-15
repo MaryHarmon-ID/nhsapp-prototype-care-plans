@@ -177,6 +177,9 @@ const sampleMuriel = {
   carePlanDocumentName: "Recommended Summary Plan for Emergency Care and Treatment (ReSPECT) Plus",
   // Copied from the uploaded ResPECT Plus document.
   carePlanDocumentPdfUrl: "/assets/documents/ReSPECT-Plus-Muriel.pdf",
+  carePlanDocumentImage1Url: "/assets/images/muriel-p1.jpg",
+  carePlanDocumentImage2Url: "/assets/images/muriel-p2.jpg",
+  carePlanDocumentImage3Url: "/assets/images/muriel-p3.jpg",
   // Copied from the uploaded ResPECT Plus document and made Bristol community hospital up.
   carePlanLastUpdatedDateTime: "09 September 2026",
   carePlanCreatedAtOrganisationName: "Bristol Community Hospital",
