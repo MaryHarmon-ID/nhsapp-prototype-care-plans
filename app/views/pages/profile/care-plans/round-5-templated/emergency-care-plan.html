@@ -190,18 +190,23 @@
         Created at: {{ carePlan.carePlanCreatedAtOrganisationName }}</p>
       <p>This care plan includes information and recommendations you agreed with a healthcare professional. It is not legally binding.</p>
 
-      {% from "inset-text/macro.njk" import insetText %}
+      {% from "card/macro.njk" import card %}
 
-      {% set insetTextHtml %}
-        <p>If you need to update your emergency care plan, contact your GP surgery.</p>
-
+      {% set cardDescriptionHtml %}
+        <ul>
+          <li>your wishes or needs have changed</li>
+          <li>any information in your emergency care plan is wrong or has not been filled in</li>
+        </ul>
+        
       {% endset %}
 
-      {{ insetText({
-        html: insetTextHtml
+      {{ card({
+        heading: "Contact your GP if:",
+        description: {
+          html: cardDescriptionHtml
+        },
+        variant: "non-urgent"
       }) }}
-
-      <hr class="nhsuk-section-break nhsuk-section-break--visible">
 
       <p class="nhsuk-body nhsuk-u-margin-top-5">You may see medical abbreviations that you are not familiar with.</p>
 
