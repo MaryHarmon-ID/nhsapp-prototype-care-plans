@@ -38,6 +38,12 @@
           {% endfor %}
         </ul>
       {% endset %}
+      {% set LPAHtml %}
+        {{ paragraphs(healthAndCurrentCondition.legalDecisionMakerParagraphs) }}
+        <p class="nhsuk-body-s">This is someone you have legally appointed to make health and care decisions if you cannot make them yourself.</p>
+        <p class="nhsuk-body-s">This person must be named in a registered Lasting Power of Attorney (LPA) to make these decisions for you.</p>
+        <p class="nhsuk-body-s"><a href='https://www.gov.uk/power-of-attorney' class='nhsuk-link'>Find out how to make, register or end an LPA</a></p>
+      {% endset %}
       {% set otherPlansHtml %}
         <ul class="nhsuk-list nhsuk-list--bullet">
           {% for item in healthAndCurrentCondition.otherCarePlanningDocumentsListItems %}
@@ -58,13 +64,10 @@
             },
             {
               key: {
-                html: "Your health and welfare attorney<br/>
-                <span class='nhsuk-body-s'>
-                  Someone who can legally make health and care decisions for you. This person has the legal authority to make these decisions if you cannot make them yourself.
-                </span>"
+                html: "Your health and welfare attorney"
               },
               value: {
-                html: paragraphs(healthAndCurrentCondition.legalDecisionMakerParagraphs)
+                html: LPAHtml
               }
             },
             {

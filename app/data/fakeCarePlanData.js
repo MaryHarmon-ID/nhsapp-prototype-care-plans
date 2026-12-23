@@ -275,7 +275,7 @@ const sampleMuriel = {
 
 // Joe's plan as the NHS App prototype's "partially complete plan" shows it.
 // Reuses sampleJoe's values. Empty arrays and blank strings are the sections
-// the partial pages show as "No information available". Only the values
+// the partial pages show as "No information recorded". Only the values
 // that differ from sampleJoe are set here.
 /** @type {CarePlanResponse} */
 const sampleJoePartial = {
