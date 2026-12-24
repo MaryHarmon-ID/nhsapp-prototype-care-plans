@@ -7,11 +7,6 @@
 {% set pageHeading = "Care and treatment recommendations" %}
 
 {% block content %}
-<style>
-  .nhsuk-u-secondary-text-colour {
-    color: #4c6272;
-  }
-</style> 
 
   <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-full">
@@ -42,7 +37,7 @@
                 text: "Guidance on specific interventions"
               },
               value: {
-                html: bulletList(careAndTreatmentRecommendations.specificInterventionGuidanceItems)
+                html: paragraphs(careAndTreatmentRecommendations.specificInterventionGuidanceItems)
               }
             },
             {
@@ -62,6 +57,7 @@
         text: "Help with abbreviations",
         href: "#"
       }) }}
+
 
 
     </div>

@@ -6,6 +6,12 @@
 
 {% set pageHeading = "Your health and current condition" %}
 
+{% macro contactCard(contact) %}
+  {{ detailCard(contact.name, [
+    { key: "Relationship", value: contact.roleAndRelationship }
+  ]) }}
+{% endmacro %}
+
 {% block content %}
 <style>
   .nhsuk-summary-list__key .nhsuk-body-s {
@@ -21,13 +27,40 @@
       <p>A summary of your current health, relevant conditions and personal circumstances.</p>
 
       {% from "summary-list/macro.njk" import summaryList %}
-      {% from "pages/profile/care-plans/round-5-templated/_macros.njk" import paragraphs %}
+      {% from "pages/profile/care-plans/round-5-templated/_macros.njk" import paragraphs, bulletList, detailCard, noInformation %}
 
       {% set healthAndCurrentCondition = carePlan.healthAndCurrentCondition %}
+      {% set healthSummaryHtml %}
+        {% if healthAndCurrentCondition.primaryDiagnosisListItems
+          and healthAndCurrentCondition.primaryDiagnosisListItems.length > 0 %}
 
-      {% if healthAndCurrentCondition.healthSummaryParagraphs.length
-        or healthAndCurrentCondition.legalDecisionMakerParagraphs.length
-        or healthAndCurrentCondition.otherCarePlanningDocumentsParagraphs.length %}
+          <p>Primary diagnosis relevant to this plan:</p>
+
+          <ul class="nhsuk-list nhsuk-list--bullet">
+            {% for item in healthAndCurrentCondition.primaryDiagnosisListItems %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {{ paragraphs(healthAndCurrentCondition.healthSummaryParagraphs) }}
+        <ul class="nhsuk-list nhsuk-list--bullet">
+          {% for item in healthAndCurrentCondition.impairmentListItems %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      {% endset %}
+
+      {% set otherPlansHtml %}
+      {% if healthAndCurrentCondition.otherCarePlanningDocumentsListItems
+          and healthAndCurrentCondition.otherCarePlanningDocumentsListItems.length > 0 %}
+        <ul class="nhsuk-list nhsuk-list--bullet">
+          {% for item in healthAndCurrentCondition.otherCarePlanningDocumentsListItems %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      {% endset %}
 
         {{ summaryList({
           rows: [
@@ -36,38 +69,50 @@
                 text: "Health summary"
               },
               value: {
-                html: paragraphs(healthAndCurrentCondition.healthSummaryParagraphs)
-              }
-            },
-            {
-              key: {
-                html: "Someone who can legally make health and care decisions for you<br/>
-                <span class='nhsuk-body-s'>
-                  This is someone who has legal authority to make these decisions if you cannot make them yourself.
-                </span>"
-              },
-              value: {
-                html: paragraphs(healthAndCurrentCondition.legalDecisionMakerParagraphs)
-              }
-            },
-            {
-              key: {
-                text: "Other care planning or legal documents"
-              },
-              value: {
-                html: paragraphs(healthAndCurrentCondition.otherCarePlanningDocumentsParagraphs)
+                html: healthSummaryHtml
               }
             }
           ]
         }) }}
 
-      {% else %}
+        <h2 class="nhsuk-heading-xs">Your health and welfare attorney</h2>
 
-      <p class="nhsuk-u-secondary-text-colour">
-        No information available.
-      </p>
+        <p>This is someone you have legally appointed to make health and care decisions if you cannot make them yourself.</p>
 
-      {% endif %}
+        {% if healthAndCurrentCondition.legalDecisionMakers
+          and healthAndCurrentCondition.legalDecisionMakers.length > 0 %}
+          {% for person in healthAndCurrentCondition.legalDecisionMakers %}
+            {{ contactCard(person) }}
+          {% endfor %}
+        {% else %}
+          {{ noInformation() }}
+        {% endif %}
+
+        <p>This person must be named in a registered Lasting Power of Attorney (LPA) to make these decisions for you.</p>
+        <p><a href='https://www.gov.uk/power-of-attorney' class='nhsuk-link'>Find out how to make, register or end an LPA on GOV.UK</a></p>
+      
+      <hr class="nhsuk-section-break nhsuk-section-break--visible"/>
+
+      {{ summaryList({
+          classes: "nhsuk-u-margin-top-5",
+          rows: [
+            {
+              key: {
+                text: "Other care planning or legal documents"
+              },
+              value: {
+                html: otherPlansHtml
+              }
+            }
+          ]
+        }) }}
+
+      <p class="nhsuk-body nhsuk-u-margin-top-5">You may see medical abbreviations that you are not familiar with.</p>
+
+      {{ actionLink({
+        text: "Help with abbreviations",
+        href: "#"
+      }) }}
       
     </div>
   </div>

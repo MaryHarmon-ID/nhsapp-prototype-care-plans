@@ -37,11 +37,13 @@
      {{ noInformation() }}
    {% endif %}
 
-   {% if emergencyContacts.otherEmergencyContacts and emergencyContacts.otherEmergencyContacts.length %}
    <h2 class="nhsuk-heading-xs">Other emergency contacts</h2>
+   {% if emergencyContacts.otherEmergencyContacts and emergencyContacts.otherEmergencyContacts.length %}
    {% for contact in emergencyContacts.otherEmergencyContacts %}
      {{ contactCard(contact) }}
    {% endfor %}
+   {% else %}
+     {{ noInformation() }}
    {% endif %}
 
     </div>

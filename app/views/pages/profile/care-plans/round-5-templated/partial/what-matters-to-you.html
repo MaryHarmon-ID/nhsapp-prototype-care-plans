@@ -20,11 +20,6 @@
 
       {% set whatMattersToYou = carePlan.whatMattersToYou %}
 
-      {% if whatMattersToYou.preferredName
-        or whatMattersToYou.careAndTreatmentPrioritiesParagraphs.length
-        or whatMattersToYou.valuedMostParagraphs.length
-        or whatMattersToYou.thingsToAvoidParagraphs.length %}
-
         {{ summaryList({
           rows: [
             {
@@ -61,15 +56,6 @@
             }
           ]
         }) }}
-
-      {% else %}
-
-      <p class="nhsuk-u-secondary-text-colour">
-        No information available.
-      </p>
-
-      {% endif %}
-
 
     </div>
   </div>
