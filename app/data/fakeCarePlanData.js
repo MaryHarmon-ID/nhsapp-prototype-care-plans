@@ -8,8 +8,13 @@
 /**
  * @typedef {object} HealthAndCurrentConditionContent
  * @property {string[]} healthSummaryParagraphs
- * @property {string[]} legalDecisionMakerParagraphs
  * @property {string[]} otherCarePlanningDocumentsParagraphs
+ */
+
+/**
+ * @typedef {object} legalDecisionMakers
+ * @property {string} name
+ * @property {string} roleAndRelationship
  */
 
 /**
@@ -100,7 +105,9 @@ const sampleJoe = {
       "Joe has multiple medical conditions including heart failure, diabetes, chronic kidney disease and anaemia. These are generally well managed with oversight in his care facility and occasional input from his community medical team who know his situation well, however has required admission to hospital for management at times of crisis when one of his conditions becomes unstable.",
       "Joe is aware that his conditions can be managed with ongoing treatment but cannot be reversed and may deteriorate in time. have advanced heart failure and have become increasingly frail over the last two years. I become breathless when walking short distances and often need to rest.",
     ],
-    legalDecisionMakerParagraphs: ["No one chosen"],
+    legalDecisionMakerParagraphs: [
+    { name: "No one chosen", roleAndRelationship: ""},
+  ],
     otherCarePlanningDocumentsParagraphs: ["No other care plans at present"],
   },
   // Copied word for word from the NHS App prototype's what matters to you page.
@@ -198,7 +205,9 @@ const sampleMuriel = {
   "a cognitive impairment",
   "a learning disability",
   ],
-    legalDecisionMakerParagraphs: ["Yes, Robert Jones, son"],
+    legalDecisionMakers: [
+    { name: "Robert Jones", roleAndRelationship: "Son"},
+  ],
     otherCarePlanningDocumentsListItems: [
       "Has ADRT (advance decision to refuste treatment) (Mental Capacity Act 2005). Bedside drawer in binder.",
       "Has advance care plan.",
@@ -337,9 +346,11 @@ const sampleMillie = {
   "a cognitive impairment",
   "a learning disability",
   ],
-    legalDecisionMakerParagraphs: ["Yes, Robert Jones, son"],
+    legalDecisionMakers: [
+    { name: "Robert Jones", roleAndRelationship: "Son"},
+  ],
     otherCarePlanningDocumentsListItems: [
-      "Has ADRT (advance decision to refuste treatment) (Mental Capacity Act 2005). Bedside drawer in binder.",
+      "Has ADRT (advance decision to refuste treatment) (Mental fCapacity Act 2005). Bedside drawer in binder.",
       "Has advance care plan.",
       ],
   },
